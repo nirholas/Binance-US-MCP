@@ -103,8 +103,11 @@ Add to your Claude Desktop config file (`~/Library/Application Support/Claude/cl
 # Run in development mode with hot reload
 npm run dev
 
-# Test with MCP Inspector
+# Run the test suite (starts the server over stdio, no credentials or network needed)
 npm test
+
+# Explore the tools interactively with MCP Inspector
+npm run inspect
 ```
 
 ### Production

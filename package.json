@@ -8,7 +8,8 @@
     "start": "node build/index.js",
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "test": "npx @modelcontextprotocol/inspector tsx src/index.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "inspect": "npx @modelcontextprotocol/inspector tsx src/index.ts"
   },
   "bin": {
     "binance-us-mcp": "./build/index.js"
