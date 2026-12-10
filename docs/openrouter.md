@@ -34,7 +34,7 @@ Binance.US MCP is a Model Context Protocol server for the Binance.US exchange, d
       "args": ["-y", "@nirholas/binance-us-mcp"],
       "env": {
         "BINANCE_US_API_KEY": "your-api-key",
-        "BINANCE_US_SECRET_KEY": "your-secret"
+        "BINANCE_US_API_SECRET": "your-secret"
       }
     }
   }

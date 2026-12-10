@@ -2,14 +2,14 @@ cff-version: 1.2.0
 message: "If you use Binance-US-MCP, please cite it as below."
 type: software
 title: "Binance-US-MCP"
-abstract: "A Model Context Protocol (MCP) server for Binance.US API. Provides standardized access to market data, spot trading, wallets, accounts, staking, OTC, sub-accounts, and institutional features. Built in TypeScript/Node.js. Handles authentication, rate limiting, and errors automatically. Ideal for AI agents and devs."
+abstract: "A Model Context Protocol (MCP) server for the Binance.US API. It registers 93 tools for market data, spot and OCO trading, wallets, accounts, staking, OTC, sub-accounts, and the Custodial Solution and Credit Line APIs. TypeScript on Node.js, stdio transport."
 authors:
   - alias: nirholas
     name: nirholas
 repository-code: "https://github.com/nirholas/Binance-US-MCP"
 url: "https://github.com/nirholas/Binance-US-MCP"
-license: MIT
-version: "1.0.0"
+license: Proprietary
+version: "1.0.2"
 date-released: "2026-02-11"
 keywords:
   - open-source

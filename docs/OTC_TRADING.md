@@ -283,9 +283,7 @@ Response:
 ### 1. Pre-check Balances
 Ensure you have sufficient balance before requesting a quote:
 ```
-Tool: binance_us_custodian_balance
-   or
-Tool: binance_us_account
+Tool: binance_us_account_info
 ```
 
 ### 2. Act Quickly on Quotes

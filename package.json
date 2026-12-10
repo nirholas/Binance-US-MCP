@@ -1,7 +1,7 @@
 {
   "name": "@nirholas/binance-us-mcp-server",
   "version": "1.0.2",
-  "description": "MCP server for Binance.US exchange - spot trading, wallet management, and US-specific features",
+  "description": "MCP server for the Binance.US API: 93 tools for market data, spot and OCO trading, wallets, staking, OTC and sub-accounts, for AI agents over stdio.",
   "type": "module",
   "main": "./build/index.js",
   "scripts": {
@@ -30,15 +30,22 @@
     "type": "git",
     "url": "https://github.com/nirholas/Binance-US-MCP"
   },
+  "homepage": "https://nirholas.github.io/Binance-US-MCP/",
+  "bugs": {
+    "url": "https://github.com/nirholas/Binance-US-MCP/issues"
+  },
   "keywords": [
     "mcp",
+    "mcp-server",
     "model-context-protocol",
     "binance-us",
     "binance",
     "crypto",
     "trading",
     "exchange",
-    "us-regulated"
+    "spot-trading",
+    "ai-agents",
+    "typescript"
   ],
   "license": "SEE LICENSE IN LICENSE",
   "engines": {

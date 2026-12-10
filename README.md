@@ -1,91 +1,35 @@
-# Binance.US MCP Server   
- 
-A Model Context Protocol (MCP) server for interacting with the Binance.US cryptocurrency exchange API.
- 
-## Overview
+# Binance.US MCP Server
 
-This MCP server provides programmatic access to Binance.US exchange features including:
+Binance-US-MCP is a Model Context Protocol (MCP) server that lets AI agents and MCP clients use the Binance.US API: market data, spot and OCO trading, wallets, staking, OTC, sub-accounts, and the Custodial Solution and Credit Line APIs. It registers 93 tools and runs locally over stdio, in TypeScript on Node.js.
 
-- **Market Data**: Real-time prices, order books, trade history
-- **Spot Trading**: Place, cancel, and manage orders
-- **Wallet Management**: Deposits, withdrawals, balances
-- **Account Information**: Account details, trade history
-- **Staking**: Earn rewards on supported assets
-- **OTC Trading**: Over-the-counter trading
-- **Sub-Accounts**: Manage sub-accounts
-- **Custodial Solution**: For custody partners (requires special API key)
-- **Credit Line**: For institutional credit (requires special API key)
+## Install
 
-## Binance.US vs Binance.com
-
-This server is specifically designed for **Binance.US**, which differs from Binance.com in several important ways:
-
-| Feature | Binance.US | Binance.com |
-|---------|------------|-------------|
-| Base URL | `api.binance.us` | `api.binance.com` |
-| WebSocket | `stream.binance.us:9443` | `stream.binance.com:9443` |
-| Regulation | US SEC/FinCEN compliant | International |
-| Futures Trading | ❌ Not available | ✅ Available |
-| Margin Trading | ❌ Not available | ✅ Available |
-| Lending | ❌ Not available | ✅ Available |
-| Custodial Solution API | ✅ Available | ❌ Not available |
-| Credit Line API | ✅ Available | ❌ Not available |
-| Available Pairs | ~150 pairs | ~1,500+ pairs |
-
-## API Key Types
-
-Binance.US offers three types of API keys:
-
-### 1. Exchange API Keys
-- Standard API keys for most users
-- Access to market data, trading, wallet, and account endpoints
-- Create at: Binance.US > Profile > API Management
-
-### 2. Custodial Solution API Keys
-- For users with a Custody Exchange Network agreement
-- Access to custodial-specific endpoints only
-- Requires agreement with a participating custody partner
-
-### 3. Credit Line API Keys
-- For institutional users with a credit line agreement
-- Access to credit line-specific endpoints only
-- Requires signed credit line agreement with Binance.US
-
-## Installation
+Requires Node.js 22.20 or newer (or 24.5 and newer).
 
 ```bash
-# Clone the repository
 git clone https://github.com/nirholas/Binance-US-MCP.git
 cd Binance-US-MCP
-
-# Install dependencies
 npm install
-
-# Build the project
 npm run build
 ```
 
-## Configuration
-
-### Environment Variables
-
-Create a `.env` file or set these environment variables:
+Set your Binance.US API credentials in a `.env` file or in your MCP client's `env` block (public market data tools work without them):
 
 ```bash
 BINANCE_US_API_KEY=your_api_key_here
 BINANCE_US_API_SECRET=your_api_secret_here
 ```
 
-### Claude Desktop Configuration
+### Claude Desktop
 
-Add to your Claude Desktop config file (`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS):
+Add to `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS (use the path to your clone):
 
 ```json
 {
   "mcpServers": {
     "binance-us-mcp": {
       "command": "node",
-      "args": ["/path/to/binance-us-mcp-server/build/index.js"],
+      "args": ["/path/to/Binance-US-MCP/build/index.js"],
       "env": {
         "BINANCE_US_API_KEY": "your_api_key",
         "BINANCE_US_API_SECRET": "your_api_secret"
@@ -95,105 +39,63 @@ Add to your Claude Desktop config file (`~/Library/Application Support/Claude/cl
 }
 ```
 
-## Usage
-
-### Development
+### Try it
 
 ```bash
-# Run in development mode with hot reload
-npm run dev
-
-# Run the test suite (starts the server over stdio, no credentials or network needed)
-npm test
-
-# Explore the tools interactively with MCP Inspector
-npm run inspect
+npm run inspect   # opens MCP Inspector against src/index.ts
+npm test          # starts the server over stdio and checks the tool list, no credentials or network needed
 ```
 
-### Production
+Then ask your client for `binance_us_ticker_price` with `{"symbol": "BTCUSD"}`.
 
-```bash
-# Build the project
-npm run build
+## Tools
 
-# Start the server
-npm start
-```
+Every tool name starts with `binance_us_`. The list below is the set the running server registers (93 in total).
 
-## Available Tool Categories
+| Group | Tools | What they do |
+|-------|-------|--------------|
+| System and market data (14) | `ping`, `server_time`, `system_status`, `exchange_info`, `order_book`, `recent_trades`, `historical_trades`, `agg_trades`, `klines`, `avg_price`, `ticker_24hr`, `ticker_price`, `ticker_book`, `rolling_window` | Public endpoints, no API key |
+| Spot trading (13) | `new_order`, `test_order`, `get_order`, `cancel_order`, `cancel_replace`, `cancel_all_open_orders`, `open_orders`, `all_orders`, `new_oco`, `get_oco`, `cancel_oco`, `open_oco`, `all_oco_orders` | Needs a key with trading permission |
+| Account (5) | `account_info`, `my_trades`, `rate_limits`, `trade_fee`, `trade_volume` | Signed |
+| Wallet (6) | `asset_config`, `deposit_address`, `deposit_history`, `withdraw_history`, `withdraw_crypto`, `withdraw_fiat` | Signed |
+| Staking (6) | `staking_asset_info`, `staking_stake`, `staking_unstake`, `staking_balance`, `staking_history`, `staking_rewards` | Signed |
+| OTC (6) | `otc_coin_pairs`, `otc_quote`, `otc_place_order`, `otc_get_order`, `otc_all_orders`, `ocbs_orders` | Signed |
+| Sub-accounts (6) | `subaccount_list`, `subaccount_transfer`, `subaccount_transfer_history`, `subaccount_assets`, `subaccount_summary`, `subaccount_status` | Signed |
+| User data stream (4) | `create_listen_key`, `keepalive_listen_key`, `close_listen_key`, `websocket_info` | Listen key management for `wss://stream.binance.us:9443` |
+| Custodial (19) | `cust_*`, for example `cust_balance`, `cust_new_order`, `cust_cancel_oco` | Custodial Solution API key |
+| Custodial transfers and settlement (9) | `custodial_*`, for example `custodial_balance`, `custodial_settlement` | Custodial Solution API key |
+| Credit line (5) | `cl_account`, `cl_alert_history`, `cl_transfer_history`, `cl_transfer`, `cl_liquidation_history` | Credit Line API key |
 
-### Market Data (Public)
-- Get ticker prices
-- Get order book depth
-- Get recent trades
-- Get kline/candlestick data
-- Get 24hr statistics
-- Get exchange info
+[docs/TOOLS_REFERENCE.md](docs/TOOLS_REFERENCE.md) documents every tool's parameters.
 
-### Spot Trading (Requires API Key)
-- Place new orders (limit, market, stop-limit)
-- Cancel orders
-- Get open orders
-- Get order status
-- Get trade history
+## Binance.US compared with Binance.com
 
-### Wallet (Requires API Key)
-- Get balances
-- Get deposit address
-- Get deposit history
-- Get withdrawal history
-- Withdraw funds
+This server calls `https://api.binance.us` and `wss://stream.binance.us:9443`. It does not work with Binance.com keys.
 
-### Account (Requires API Key)
-- Get account information
-- Get trade history
-- Get API key permissions
+| Feature | Binance.US | Binance.com |
+|---------|------------|-------------|
+| Base URL | `api.binance.us` | `api.binance.com` |
+| WebSocket | `stream.binance.us:9443` | `stream.binance.com:9443` |
+| Futures, margin, lending | No tools here, Binance.US has none | Not covered by this server |
+| Custodial Solution API | Tools `cust_*` and `custodial_*` | Not covered by this server |
+| Credit Line API | Tools `cl_*` | Not covered by this server |
 
-### Staking
-- Get staking products
-- Subscribe to staking
-- Redeem staking
-- Get staking history
+## API key types
 
-### OTC Trading
-- Get OTC quotes
-- Execute OTC trades
+1. **Exchange API keys**: standard keys from Binance.US > Profile > API Management. They cover market data, trading, wallet, staking, OTC, sub-account and account tools.
+2. **Custodial Solution API keys**: for users with a Custody Exchange Network agreement. They work with the custodial tools only.
+3. **Credit Line API keys**: for institutional users with a credit line agreement. They work with the credit line tools only.
 
-### Sub-Account
-- Create sub-account
-- Get sub-account list
-- Transfer between accounts
+## Security
 
-### Custodial Solution (Special API Key)
-- Custody-specific operations
-- Partner integrations
+- Treat API keys like passwords. Use IP restrictions, give each key only the permissions it needs, and rotate keys.
+- Prefer a key without withdrawal permission unless you need `withdraw_crypto` or `withdraw_fiat`.
+- Money-moving tools place real requests. Run `binance_us_test_order` first: it validates an order against `/api/v3/order/test` without trading.
+- Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
-### Credit Line (Special API Key)
-- Credit line management
-- Institutional features
+## Errors and rate limits
 
-## Security Best Practices
-
-1. **Never share your API keys** - Treat them like passwords
-2. **Use IP restrictions** - Whitelist only trusted IPs in your API settings
-3. **Limit permissions** - Only enable the permissions you need
-4. **Use separate keys** - Create different keys for different applications
-5. **Rotate keys regularly** - Generate new keys periodically
-6. **Monitor activity** - Check your account for unauthorized access
-
-## Rate Limits
-
-Binance.US has the following rate limits:
-
-- **Request Weight**: 1200 per minute
-- **Orders**: 10 per second, 100,000 per day
-- **Raw Requests**: 5000 per 5 minutes
-
-The server handles rate limiting automatically, but be mindful of these limits when making many requests.
-
-## Error Handling
-
-The server returns standardized error responses:
+The server does not throttle or retry requests. HTTP 429 becomes a rate limit error that includes the `Retry-After` seconds, and HTTP 418 becomes an IP ban error with the ban duration. Other API errors return the Binance.US code and message, for example:
 
 ```json
 {
@@ -205,122 +107,72 @@ The server returns standardized error responses:
 }
 ```
 
-Common error codes:
-- `-1000`: Unknown error
-- `-1002`: Unauthorized
-- `-1021`: Timestamp outside recvWindow
-- `-1022`: Invalid signature
-- `-2010`: New order rejected
-- `-2011`: Cancel rejected
+Common codes: `-1000` unknown error, `-1002` unauthorized, `-1021` timestamp outside recvWindow, `-1022` invalid signature, `-2010` new order rejected, `-2011` cancel rejected. See [docs/ERROR_CODES.md](docs/ERROR_CODES.md).
 
-## Contributing
+## Hosted market data endpoint
 
-Contributions are welcome! Please read the contributing guidelines before submitting pull requests.
+Separately from this repository's 93-tool local server, a hosted MCP endpoint serves three public market data tools over HTTP (checked with `tools/list` on 2026-12-10):
 
-## Documentation
-
-Detailed documentation is available in the `docs/` folder:
-
-- [**TOOLS.md**](docs/TOOLS.md) - Complete tools reference with parameters, examples, and responses
-- [**API_CLIENT.md**](docs/API_CLIENT.md) - API client architecture, types, and error handling
-- [**QUICK_REFERENCE.md**](docs/QUICK_REFERENCE.md) - Fast lookup guide for all tools
-- [**TRADING.md**](docs/TRADING.md) - Trading tools and order management (all 13 tools)
-- [**TRADING_QUICK_REF.md**](docs/TRADING_QUICK_REF.md) - Trading tools cheat sheet
-- [**ERROR_CODES.md**](docs/ERROR_CODES.md) - Complete error code reference with solutions
-
-## License
-
-All rights reserved. See [LICENSE](LICENSE).
-
-## Resources
-
-- [Binance.US API Documentation](https://docs.binance.us/)
-- [Model Context Protocol](https://modelcontextprotocol.io/)
-- [MCP SDK Documentation](https://github.com/modelcontextprotocol/sdk)
-
-## Documentation
-
-- [**Tools Reference**](docs/TOOLS_REFERENCE.md) - Complete documentation for all 93 tools
-- [**Quick Reference**](docs/QUICK_REFERENCE.md) - Concise tool lookup card
-- [**Prompt Examples**](docs/PROMPT_EXAMPLES.md) - Example prompts for Claude
-- [**Changelog**](docs/CHANGELOG.md) - Version history and changes
-
-
----
-
-## 🌐 Live HTTP Deployment
-
-**Binance US MCP** is deployed and accessible over HTTP via [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http) transport — no local installation required.
-
-**Endpoint:**
-```
-https://modelcontextprotocol.name/mcp/binance-us-mcp
-```
-
-### Connect from any MCP Client
-
-Add to your MCP client configuration (Claude Desktop, Cursor, SperaxOS, etc.):
-
-```json
-{
-  "mcpServers": {
-    "binance-us-mcp": {
-      "type": "http",
-      "url": "https://modelcontextprotocol.name/mcp/binance-us-mcp"
-    }
-  }
-}
-```
-
-### Available Tools (3)
-
-| Tool | Description |
-|------|-------------|
-| `get_ticker_price` | Get price on Binance.US |
-| `get_24h_stats` | 24h statistics |
-| `get_order_book` | Order book |
-
-### Example Requests
-
-**Get price on Binance.US:**
 ```bash
 curl -X POST https://modelcontextprotocol.name/mcp/binance-us-mcp \
   -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_ticker_price","arguments":{"symbol":"BTCUSD"}}}'
 ```
 
-**24h statistics:**
-```bash
-curl -X POST https://modelcontextprotocol.name/mcp/binance-us-mcp \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_24h_stats","arguments":{"symbol":"ETHUSD"}}}'
-```
+Its tools are `get_ticker_price`, `get_24h_stats` and `get_order_book`. It needs no API key and cannot trade.
 
-**Order book:**
-```bash
-curl -X POST https://modelcontextprotocol.name/mcp/binance-us-mcp \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_order_book","arguments":{"symbol":"BTCUSD","limit":5}}}'
-```
+## FAQ
 
-### List All Tools
+### What is Binance-US-MCP?
 
-```bash
-curl -X POST https://modelcontextprotocol.name/mcp/binance-us-mcp \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
-```
+An MCP server written in TypeScript that exposes the Binance.US exchange API as 93 tools, so a client such as Claude Desktop or MCP Inspector can read prices and, with your API key, manage orders, wallets, staking and OTC trades.
 
-### Also Available On
+### How do I install and run it?
 
-- **This repository**: [github.com/nirholas/Binance-US-MCP](https://github.com/nirholas/Binance-US-MCP). The SperaxOS marketplace listing is offline while its hosting is being migrated.
-- **The full MCP catalog**: see [modelcontextprotocol.name](https://modelcontextprotocol.name)
+Clone the repository, run `npm install` and `npm run build`, then point your MCP client at `build/index.js` with `node`. The server speaks MCP over stdio. See the Install section above.
 
-> Powered by [modelcontextprotocol.name](https://modelcontextprotocol.name) — the open MCP HTTP gateway
+### Which environment variables does it need?
 
-## Star History
+`BINANCE_US_API_KEY` and `BINANCE_US_API_SECRET`. Public market data tools work without them. A signed tool called without them returns an error that names both variables.
 
-[![Star History Chart](https://api.star-history.com/svg?repos=nirholas/Binance-US-MCP&type=Date)](https://star-history.com/#nirholas/Binance-US-MCP&Date)
+### Can it place real trades and move money?
+
+Yes. `new_order`, `cancel_all_open_orders`, `withdraw_crypto`, `withdraw_fiat`, `staking_stake`, `staking_unstake` and `otc_place_order` act on your real account. Use `binance_us_test_order` to validate an order first, use a key with only the permissions you need, and review what your client asks to run.
+
+### Does it support futures, margin or lending?
+
+No. Binance.US does not offer them, so the server has no tools for them.
+
+### Does it work with Binance.com?
+
+No. It is hard-wired to `api.binance.us`. Binance.com keys will not work.
+
+### How does it handle rate limits?
+
+It does not retry or throttle. A 429 response is returned as an error with the `Retry-After` seconds, and a 418 response as an IP ban error. Call `binance_us_rate_limits` to see your limits.
+
+### What are the Custodial Solution and Credit Line tools?
+
+Tools prefixed `cust_`, `custodial_` and `cl_`. They need special API keys issued under a Custody Exchange Network or credit line agreement, and standard exchange keys do not work with them.
+
+### What license is it under?
+
+All rights reserved. See [LICENSE](LICENSE).
+
+## Documentation
+
+- [Getting started](docs/getting-started.md)
+- [Tools reference](docs/TOOLS_REFERENCE.md) for all 93 tools, and the [quick reference](docs/QUICK_REFERENCE.md)
+- [Trading tools](docs/TRADING.md) and the [trading cheat sheet](docs/TRADING_QUICK_REF.md)
+- [OTC trading](docs/OTC_TRADING.md) and [credit line](docs/CREDIT_LINE.md)
+- [Configuration](docs/CONFIGURATION.md), [error codes](docs/ERROR_CODES.md), [prompt examples](docs/PROMPT_EXAMPLES.md)
+- [Changelog](docs/CHANGELOG.md)
+- [Binance.US API documentation](https://docs.binance.us/) and the [Model Context Protocol](https://modelcontextprotocol.io/)
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <!-- nirholas:watermark -->
 
