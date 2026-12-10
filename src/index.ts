@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { createRequire } from "node:module";
 import dotenv from "dotenv";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -21,6 +22,9 @@ import { registerCreditLineTools } from "./tools/creditline/index.js";
 
 // Load environment variables
 dotenv.config();
+
+// package.json sits one level above both src/ and build/, so one path works for tsx and the compiled server.
+const { version } = createRequire(import.meta.url)("../package.json") as { version: string };
 
 /**
  * Binance.US MCP Server
@@ -47,7 +51,7 @@ dotenv.config();
 export async function main() {
   const server = new McpServer({
     name: "binance-us-mcp",
-    version: "1.0.0",
+    version,
   });
 
   // Register tool modules

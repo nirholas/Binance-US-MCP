@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.nirholas/binance-us-mcp",
   "title": "Binance US MCP",
-  "description": "Binance.US API MCP server - market data, spot trading, wallets, accounts, staking, OTC",
+  "description": "Binance.US API MCP server: 93 tools for market data, spot and OCO trading, wallets, accounts, staking, OTC",
   "repository": {
     "url": "https://github.com/nirholas/Binance-US-MCP",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.2",
   "icons": [
     {
       "src": "https://raw.githubusercontent.com/nirholas/g1t/d9a0ee206b8136472c04384905999369f198b3c9/milady.svg",
@@ -18,7 +18,7 @@
     {
       "registryType": "npm",
       "identifier": "@nirholas/binance-us-mcp-server",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
@@ -31,7 +31,7 @@
           "isSecret": true
         },
         {
-          "name": "BINANCE_US_SECRET_KEY",
+          "name": "BINANCE_US_API_SECRET",
           "description": "Binance.US API secret key",
           "isRequired": true,
           "isSecret": true
