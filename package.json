@@ -59,7 +59,7 @@
   "devDependencies": {
     "@types/node": "^20.0.0",
     "tsx": "^4.23.15",
-    "typescript": "^5.0.0"
+    "typescript": "^7.0.2"
   },
   "mcpName": "io.github.nirholas/binance-us-mcp"
 }
