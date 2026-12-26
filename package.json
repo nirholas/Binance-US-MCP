@@ -52,14 +52,14 @@
     "node": "^22.20.0 || >=24.5.0"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.11.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "dotenv": "^18.0.10",
     "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "mcpName": "io.github.nirholas/binance-us-mcp"
 }
